@@ -22,9 +22,9 @@ Este repositorio solo contiene las descargas (en [Releases](https://github.com/M
 
 ## Cómo usarla
 
-1. Descarga `termita.exe`. Es un único archivo para Windows 11 de 64 bits: no se instala.
+1. Descarga `termita.exe`. Es un único archivo para Windows de 64 bits (pensada para Windows 11; funciona desde Windows 10 1809): no se instala.
 2. Ábrelo. Como no está firmado, Windows puede mostrar el aviso azul «Windows protegió su PC»: pulsa «Más información» y luego «Ejecutar de todas formas».
-3. `termita --acceso-directo` crea un acceso directo en el menú Inicio. Los ajustes se guardan en `%APPDATA%\termita\config.toml`.
+3. `termita --acceso-directo` crea un acceso directo en el Escritorio (`termita --acceso-directo inicio`, en el menú Inicio). Conviene dejar antes el `.exe` en su carpeta definitiva. Los ajustes se guardan en `%APPDATA%\termita\config.toml`.
 4. Cada versión indica en sus notas la huella SHA-256 del archivo, para comprobar que no se modificó.
 
 ## Créditos
