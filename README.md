@@ -2,11 +2,13 @@
 
 Terminal para Windows 11, liviana y portátil: pestañas, vista partida, paneles que se arrastran y acoplan como en VS Code, y un panel lateral con los agentes de IA, los puertos y los procesos de la PC. Un solo `termita.exe` de unos 2 MB, sin instalador ni dependencias.
 
+**Página de Termita:** https://max-power-7.github.io/termita-descargas/
+
 **Descarga directa de la última versión:** https://github.com/Max-Power-7/termita-descargas/releases/latest/download/termita.exe
 
 ![Dos paneles de PowerShell en Termita](capturas/termita-2.webp)
 
-Este repositorio solo contiene las descargas (en [Releases](https://github.com/Max-Power-7/termita-descargas/releases)); el código se mantiene en otro repositorio.
+Este repositorio solo contiene las descargas (en [Releases](https://github.com/Max-Power-7/termita-descargas/releases)) y la página publicada (carpeta `docs/`, que se genera desde otro repositorio); el código se mantiene en otro repositorio.
 
 ## Qué hace
 
@@ -14,6 +16,8 @@ Este repositorio solo contiene las descargas (en [Releases](https://github.com/M
 - **Pestañas y vista partida:** cada pestaña se divide a la derecha o hacia abajo; las pestañas se arrastran para reordenarlas, acoplarlas a otro panel o sacarlas a una ventana nueva, sin reiniciar nada.
 - **Vuelve como la dejaste:** al abrirla restaura la ventana, las pestañas, las divisiones, cada shell en su carpeta y los agentes retomando su conversación.
 - **Búsqueda con `Ctrl+F`:** en la pantalla y en todo el historial del panel, sin distinguir mayúsculas ni tildes.
+- **Pestañas a mano:** `Ctrl+1…9` va a una, `Ctrl+Mayús+T` reabre la que cerraste, `F2` le pone nombre y `Ctrl+Mayús+Z` agranda un panel.
+- **Cuida lo que escribes:** pregunta antes de una tecla que borraría un texto largo sin enviar.
 - **Panel lateral:** qué agente de IA corre en cada sesión y si trabaja o espera; los servidores locales con su puerto (abrir, copiar o detener), y los procesos que más consumen.
 - **Se abre desde el editor:** `termita --integrar-editores` la deja como terminal externa de VS Code, Cursor y afines, y como tarea de Zed.
 - **A tu gusto:** 25 temas, fondo translúcido, fuentes, cursor y atajos configurables desde Ajustes, y paleta de comandos (`Ctrl+Mayús+P`).
@@ -30,4 +34,4 @@ Este repositorio solo contiene las descargas (en [Releases](https://github.com/M
 
 ## Créditos
 
-Idea y desarrollo: **Jean Paul Luna Flores**. Hecha en Rust con ayuda de Claude Code. Inspirada en MidTerm, la terminal de Midudev.
+Idea y desarrollo: **[Jean Paul Luna Flores](https://portafolio-jean-paul.onrender.com/)**. Hecha en Rust con ayuda de Claude Code. Inspirada en MidTerm, la terminal de Midudev.
