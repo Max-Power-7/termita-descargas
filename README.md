@@ -13,6 +13,7 @@ Este repositorio solo contiene las descargas (en [Releases](https://github.com/M
 - **Liviana:** unos 21 MB de memoria con tres shells y los paneles abiertos. Dibuja por software, sin GPU ni navegador, y solo repinta las filas que cambian.
 - **Pestañas y vista partida:** cada pestaña se divide a la derecha o hacia abajo; las pestañas se arrastran para reordenarlas, acoplarlas a otro panel o sacarlas a una ventana nueva, sin reiniciar nada.
 - **Vuelve como la dejaste:** al abrirla restaura la ventana, las pestañas, las divisiones, cada shell en su carpeta y los agentes retomando su conversación.
+- **Búsqueda con `Ctrl+F`:** en la pantalla y en todo el historial del panel, sin distinguir mayúsculas ni tildes.
 - **Panel lateral:** qué agente de IA corre en cada sesión y si trabaja o espera; los servidores locales con su puerto (abrir, copiar o detener), y los procesos que más consumen.
 - **Se abre desde el editor:** `termita --integrar-editores` la deja como terminal externa de VS Code, Cursor y afines, y como tarea de Zed.
 - **A tu gusto:** 25 temas, fondo translúcido, fuentes, cursor y atajos configurables desde Ajustes, y paleta de comandos (`Ctrl+Mayús+P`).
