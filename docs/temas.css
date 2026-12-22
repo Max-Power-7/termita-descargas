@@ -1,0 +1,176 @@
+/* Generado por scripts/construir.mjs desde los temas de Termita: no editar. */
+[data-tema="termita-dark"] {
+    --fondo: #14161c;
+    --texto: #e4e4e0;
+    --seleccion: #34405a;
+    --acento: #7eabe8;
+    --calido: #e8d791;
+}
+[data-tema="dark"] {
+    --fondo: #0b0b0d;
+    --texto: #e6e6e6;
+    --seleccion: #264f78;
+    --acento: #66aaf9;
+    --calido: #f5d76e;
+}
+[data-tema="light"] {
+    --fondo: #fafafa;
+    --texto: #2a2b33;
+    --seleccion: #c9d7f8;
+    --acento: #2f5af3;
+    --calido: #c9302c;
+}
+[data-tema="dracula"] {
+    --fondo: #282a36;
+    --texto: #f8f8f2;
+    --seleccion: #44475a;
+    --acento: #d6acff;
+    --calido: #ffffa5;
+}
+[data-tema="nord"] {
+    --fondo: #2e3440;
+    --texto: #d8dee9;
+    --seleccion: #434c5e;
+    --acento: #81a1c1;
+    --calido: #ebcb8b;
+}
+[data-tema="one-dark"] {
+    --fondo: #282c34;
+    --texto: #abb2bf;
+    --seleccion: #3e4451;
+    --acento: #61afef;
+    --calido: #e5c07b;
+}
+[data-tema="tokyo-night"] {
+    --fondo: #1a1b26;
+    --texto: #c0caf5;
+    --seleccion: #283457;
+    --acento: #7aa2f7;
+    --calido: #e0af68;
+}
+[data-tema="catppuccin-mocha"] {
+    --fondo: #1e1e2e;
+    --texto: #cdd6f4;
+    --seleccion: #585b70;
+    --acento: #89b4fa;
+    --calido: #f9e2af;
+}
+[data-tema="catppuccin-latte"] {
+    --fondo: #eff1f5;
+    --texto: #4c4f69;
+    --seleccion: #bcc0cc;
+    --acento: #4c4f69;
+    --calido: #d20f39;
+}
+[data-tema="gruvbox-dark"] {
+    --fondo: #282828;
+    --texto: #ebdbb2;
+    --seleccion: #504945;
+    --acento: #83a598;
+    --calido: #fabd2f;
+}
+[data-tema="gruvbox-light"] {
+    --fondo: #fbf1c7;
+    --texto: #3c3836;
+    --seleccion: #d5c4a1;
+    --acento: #076678;
+    --calido: #9d0006;
+}
+[data-tema="spectrum-brasa"] {
+    --fondo: #222222;
+    --texto: #f7f1ff;
+    --seleccion: #5a4030;
+    --acento: #ffb07a;
+    --calido: #fff08f;
+}
+[data-tema="andromeda-nebula"] {
+    --fondo: #23262e;
+    --texto: #d5ced9;
+    --seleccion: #3d4352;
+    --acento: #9cc9ff;
+    --calido: #ffee99;
+}
+[data-tema="ayu-monokai-fusion"] {
+    --fondo: #1b2840;
+    --texto: #f5f3ea;
+    --seleccion: #34507a;
+    --acento: #96ddff;
+    --calido: #ffeb85;
+}
+[data-tema="synthwave-neon"] {
+    --fondo: #262335;
+    --texto: #f0eff1;
+    --seleccion: #463465;
+    --acento: #6df3ff;
+    --calido: #fff08a;
+}
+[data-tema="dark-plus"] {
+    --fondo: #1e1e1e;
+    --texto: #d4d4d4;
+    --seleccion: #264f78;
+    --acento: #3b8eea;
+    --calido: #f5f543;
+}
+[data-tema="github-dark"] {
+    --fondo: #0d1117;
+    --texto: #c9d1d9;
+    --seleccion: #1f4273;
+    --acento: #79c0ff;
+    --calido: #e3b341;
+}
+[data-tema="github-light"] {
+    --fondo: #ffffff;
+    --texto: #24292f;
+    --seleccion: #b6e3ff;
+    --acento: #0969da;
+    --calido: #633c01;
+}
+[data-tema="night-owl"] {
+    --fondo: #011627;
+    --texto: #d6deeb;
+    --seleccion: #1d3b53;
+    --acento: #82aaff;
+    --calido: #ffeb95;
+}
+[data-tema="monokai"] {
+    --fondo: #272822;
+    --texto: #f8f8f2;
+    --seleccion: #49483e;
+    --acento: #819aff;
+    --calido: #e2e22e;
+}
+[data-tema="solarized-dark"] {
+    --fondo: #002b36;
+    --texto: #93a1a1;
+    --seleccion: #0a4a5a;
+    --acento: #4ba3e3;
+    --calido: #d1a31f;
+}
+[data-tema="material-palenight"] {
+    --fondo: #292d3e;
+    --texto: #a6accd;
+    --seleccion: #3c435e;
+    --acento: #9cc4ff;
+    --calido: #ffe585;
+}
+[data-tema="cobalt2"] {
+    --fondo: #193549;
+    --texto: #ffffff;
+    --seleccion: #0050a4;
+    --acento: #80fcff;
+    --calido: #ffc600;
+}
+[data-tema="shades-of-purple"] {
+    --fondo: #2d2b55;
+    --texto: #ffffff;
+    --seleccion: #5c4a9e;
+    --acento: #79e8fb;
+    --calido: #f1d000;
+}
+[data-tema="ayu-mirage"] {
+    --fondo: #1f2430;
+    --texto: #cbccc6;
+    --seleccion: #34455a;
+    --acento: #73d0ff;
+    --calido: #ffd580;
+}

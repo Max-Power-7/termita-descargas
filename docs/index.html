@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Termita · Terminal gratuita para Windows 11</title>
+        <meta
+            name="description"
+            content="Terminal gratuita para Windows 11: pestañas, paneles partidos, búsqueda y tus agentes de IA a la vista. Un solo archivo, sin instalador y con unos 21 MB de memoria." />
+        <meta name="author" content="Jean Paul Luna Flores" />
+        <meta name="theme-color" content="#08121a" />
+        <link rel="canonical" href="https://max-power-7.github.io/termita-descargas/" />
+        <link rel="icon" href="/termita-descargas/imagenes/icono.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/termita-descargas/imagenes/icono.png" />
+        <!-- Vista previa al compartir (en el HTML inicial: los rastreadores no ejecutan JavaScript). -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Termita" />
+        <meta property="og:locale" content="es_LA" />
+        <meta property="og:title" content="Termita: Una terminal para Windows 11 en un solo archivo" />
+        <meta
+            property="og:description"
+            content="Terminal gratuita para Windows 11: pestañas, paneles partidos, búsqueda y tus agentes de IA a la vista. Un solo archivo, sin instalador y con unos 21 MB de memoria." />
+        <meta property="og:url" content="https://max-power-7.github.io/termita-descargas/" />
+        <meta property="og:image" content="https://max-power-7.github.io/termita-descargas/imagenes/og.jpg" />
+        <meta
+            property="og:image:secure_url"
+            content="https://max-power-7.github.io/termita-descargas/imagenes/og.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="Un monitor viejo encendido en una habitación oscura muestra el nombre Termita" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Termita: Una terminal para Windows 11 en un solo archivo" />
+        <meta
+            name="twitter:description"
+            content="Terminal gratuita para Windows 11: pestañas, paneles partidos, búsqueda y tus agentes de IA a la vista. Un solo archivo, sin instalador y con unos 21 MB de memoria." />
+        <meta name="twitter:image" content="https://max-power-7.github.io/termita-descargas/imagenes/og.jpg" />
+        <link rel="preload" href="/termita-descargas/fuentes/departure-mono.woff2" as="font" type="font/woff2" crossorigin />
+        <script src="/termita-descargas/inicio.js?v=e377260e"></script>
+        <link rel="stylesheet" href="/termita-descargas/landing.css?v=e377260e" />
+        <link rel="stylesheet" href="/termita-descargas/temas.css?v=e377260e" />
+        <script src="/termita-descargas/landing.js?v=e377260e" defer></script>
+    </head>
+    <body>
+        <!-- 1. La habitación: solo se ve con JavaScript; sin él se muestra directamente la terminal. -->
+        <div class="sala" id="sala">
+            <div class="escena" id="escena">
+                <svg
+                    class="habitacion"
+                    viewBox="0 0 320 180"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                    focusable="false">
+                    <rect x="-2000" y="-2000" width="4320" height="2140" fill="#0a1822" />
+                    <circle cx="160" cy="73" r="128" fill="#74cdf8" opacity=".045" />
+                    <circle cx="160" cy="73" r="104" fill="#74cdf8" opacity=".045" />
+                    <circle cx="160" cy="73" r="82" fill="#74cdf8" opacity=".045" />
+                    <rect x="20" y="20" width="62" height="66" fill="#263c4b" />
+                    <rect x="24" y="24" width="54" height="58" fill="#10283a" />
+                    <rect x="24" y="24" width="54" height="14" fill="#0c2030" />
+                    <rect x="24" y="58" width="11" height="24" fill="#091721" />
+                    <rect x="35" y="48" width="9" height="34" fill="#091721" />
+                    <rect x="44" y="62" width="12" height="20" fill="#091721" />
+                    <rect x="56" y="43" width="10" height="39" fill="#091721" />
+                    <rect x="66" y="54" width="12" height="28" fill="#091721" />
+                    <rect x="27" y="62" width="2" height="2" fill="#5fa8cc" />
+                    <rect x="31" y="70" width="2" height="2" fill="#ffb84d" />
+                    <rect x="38" y="53" width="2" height="2" fill="#5fa8cc" />
+                    <rect x="38" y="65" width="2" height="2" fill="#5fa8cc" />
+                    <rect x="47" y="68" width="2" height="2" fill="#5fa8cc" />
+                    <rect x="52" y="74" width="2" height="2" fill="#ffb84d" />
+                    <rect x="59" y="48" width="2" height="2" fill="#5fa8cc" />
+                    <rect x="59" y="60" width="2" height="2" fill="#5fa8cc" />
+                    <rect x="63" y="71" width="2" height="2" fill="#5fa8cc" />
+                    <rect x="69" y="59" width="2" height="2" fill="#ffb84d" />
+                    <rect x="74" y="66" width="2" height="2" fill="#5fa8cc" />
+                    <rect x="50" y="24" width="2" height="58" fill="#263c4b" />
+                    <rect x="18" y="86" width="66" height="3" fill="#35536a" />
+                    <rect x="250" y="26" width="6" height="26" fill="#2b4a5e" />
+                    <rect x="250" y="30" width="6" height="1" fill="#0a1721" />
+                    <rect x="257" y="22" width="5" height="30" fill="#3d6a84" />
+                    <rect x="257" y="26" width="5" height="1" fill="#0a1721" />
+                    <rect x="263" y="28" width="8" height="24" fill="#1d3646" />
+                    <rect x="263" y="32" width="8" height="1" fill="#0a1721" />
+                    <rect x="272" y="24" width="4" height="28" fill="#b9803a" />
+                    <rect x="272" y="28" width="4" height="1" fill="#0a1721" />
+                    <rect x="277" y="27" width="6" height="25" fill="#2b4a5e" />
+                    <rect x="277" y="31" width="6" height="1" fill="#0a1721" />
+                    <rect x="284" y="23" width="7" height="29" fill="#24404f" />
+                    <rect x="284" y="27" width="7" height="1" fill="#0a1721" />
+                    <rect x="294" y="42" width="14" height="10" fill="#1b303d" />
+                    <rect x="296" y="44" width="10" height="2" fill="#4b7690" />
+                    <rect x="244" y="52" width="70" height="3" fill="#35536a" />
+                    <rect x="244" y="55" width="70" height="2" fill="#122430" />
+                    <rect x="-2000" y="140" width="4320" height="2200" fill="#14262f" />
+                    <rect x="-2000" y="140" width="4320" height="1" fill="#35536a" />
+                    <rect x="-2000" y="176" width="4320" height="2164" fill="#0f1e26" />
+                    <rect x="84" y="141" width="152" height="8" fill="#74cdf8" opacity=".07" />
+                    <rect x="60" y="141" width="200" height="20" fill="#74cdf8" opacity=".04" />
+                    <rect x="97" y="26" width="126" height="2" fill="#5b7f93" />
+                    <rect x="95" y="28" width="130" height="98" fill="#40606f" />
+                    <rect x="95" y="28" width="2" height="98" fill="#5b7f93" />
+                    <rect x="223" y="28" width="2" height="98" fill="#29414e" />
+                    <rect x="97" y="126" width="126" height="2" fill="#22363f" />
+                    <rect x="102" y="32" width="116" height="82" fill="#1b2d38" />
+                    <rect x="104" y="34" width="112" height="78" fill="#0d1a22" />
+                    <rect x="108" y="118" width="2" height="4" fill="#29414e" />
+                    <rect x="112" y="118" width="2" height="4" fill="#29414e" />
+                    <rect x="116" y="118" width="2" height="4" fill="#29414e" />
+                    <rect x="120" y="118" width="2" height="4" fill="#29414e" />
+                    <rect x="124" y="118" width="2" height="4" fill="#29414e" />
+                    <rect x="196" y="118" width="8" height="4" fill="#29414e" />
+                    <rect x="210" y="119" width="3" height="2" fill="#ffb84d" class="led" />
+                    <rect x="134" y="128" width="52" height="6" fill="#29414e" />
+                    <rect x="122" y="134" width="76" height="6" fill="#40606f" />
+                    <rect x="122" y="134" width="76" height="1" fill="#5b7f93" />
+                    <rect x="234" y="128" width="14" height="16" fill="#4b7690" />
+                    <rect x="234" y="128" width="14" height="2" fill="#7fb4cf" />
+                    <rect x="248" y="131" width="4" height="2" fill="#4b7690" />
+                    <rect x="250" y="133" width="2" height="6" fill="#4b7690" />
+                    <rect x="248" y="139" width="4" height="2" fill="#4b7690" />
+                    <rect x="238" y="122" width="1" height="3" fill="#8fb9cc" class="vapor" />
+                    <rect x="242" y="119" width="1" height="5" fill="#8fb9cc" class="vapor vapor-2" />
+                    <rect x="66" y="138" width="22" height="6" fill="#1d3646" />
+                    <rect x="66" y="138" width="22" height="1" fill="#3d6a84" />
+                    <rect x="68" y="133" width="21" height="5" fill="#2b4a5e" />
+                    <rect x="68" y="133" width="21" height="1" fill="#5fa8cc" />
+                    <rect x="73" y="135" width="9" height="2" fill="#c9e6f5" />
+                    <rect x="217" y="60" width="13" height="13" fill="#e0a84f" />
+                    <rect x="219" y="63" width="8" height="1" fill="#6b4a18" />
+                    <rect x="219" y="66" width="9" height="1" fill="#6b4a18" />
+                    <rect x="219" y="69" width="5" height="1" fill="#6b4a18" />
+                    <rect x="106" y="148" width="108" height="22" fill="#2c444f" />
+                    <rect x="106" y="148" width="108" height="1" fill="#5b7f93" />
+                    <rect x="106" y="170" width="108" height="2" fill="#0d1a22" />
+                    <rect x="111" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="118" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="125" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="132" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="139" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="146" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="153" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="160" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="167" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="174" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="181" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="188" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="195" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="202" y="151" width="6" height="3" fill="#6f97ab" />
+                    <rect x="111" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="118" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="125" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="132" y="156" width="6" height="3" fill="#ffb84d" class="tecla-e" />
+                    <rect x="139" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="146" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="153" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="160" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="167" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="174" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="181" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="188" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="195" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="202" y="156" width="6" height="3" fill="#6f97ab" />
+                    <rect x="111" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="118" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="125" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="132" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="139" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="146" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="153" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="160" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="167" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="174" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="181" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="188" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="195" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="202" y="161" width="6" height="3" fill="#6f97ab" />
+                    <rect x="139" y="166" width="41" height="2" fill="#6f97ab" />
+                </svg>
+                <div class="monitor" aria-hidden="true">
+                    <p class="monitor-nombre">TERMITA</p>
+                    <p>Terminal para Windows 11</p>
+                    <p class="monitor-prompt">&gt; <span class="bloque"></span></p>
+                </div>
+            </div>
+            <div class="acciones">
+                <button type="button" class="usar" id="usar"><kbd>E</kbd> Usar la terminal</button>
+                <a
+                    class="directa"
+                    href="https://github.com/Max-Power-7/termita-descargas/releases/download/v0.14.0/termita.exe"
+                    data-descarga
+                    >Descargar sin entrar (2,6 MB)</a
+                >
+            </div>
+        </div>
+
+        <!-- 2. La terminal: todo el contenido vive aquí y se puede leer sin JavaScript. -->
+        <main class="terminal" id="terminal">
+            <header class="barra">
+                <p><b>Termita</b> <span class="version">0.14.0</span></p>
+                <div class="controles">
+                    <button type="button" id="sonido" aria-pressed="true">Sonido: sí</button>
+                    <button type="button" id="salir"><kbd>Esc</kbd> Levantarse</button>
+                </div>
+            </header>
+
+            <nav class="menu" id="menu" aria-label="Archivos de la terminal">
+                <ol>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#descargar">Descargar</a></li>
+                    <li><a href="#funciones">Funciones</a></li>
+                    <li><a href="#atajos">Atajos</a></li>
+                    <li><a href="#capturas">Capturas</a></li>
+                    <li><a href="#temas">Temas</a></li>
+                    <li><a href="#creditos">Créditos</a></li>
+                </ol>
+            </nav>
+
+            <div class="lectura" id="lectura" tabindex="0" role="region" aria-label="Contenido">
+                <section id="inicio" class="actual">
+                    <h1>TERMITA</h1>
+                    <p class="grande">Una terminal para Windows 11 en un solo archivo de 2,6 MB.</p>
+                    <p>
+                        Pestañas, paneles partidos y tus agentes de IA a la vista, con unos 21 MB de memoria. No se
+                        instala: se abre.
+                    </p>
+                    <p class="fila">
+                        <a
+                            class="boton"
+                            href="https://github.com/Max-Power-7/termita-descargas/releases/download/v0.14.0/termita.exe"
+                            data-descarga
+                            >Descargar termita.exe</a
+                        >
+                        <span class="tenue">Gratis, versión 0.14.0</span>
+                    </p>
+                    <p>
+                        Idea y desarrollo:
+                        <a href="https://portafolio-jean-paul.onrender.com/" target="_blank" rel="noopener"
+                            >Jean Paul Luna Flores</a
+                        >
+                    </p>
+                    <figure>
+                        <img
+                            src="/termita-descargas/imagenes/paneles.webp"
+                            width="1280"
+                            height="800"
+                            alt="Termita con dos paneles de PowerShell, uno al lado del otro" />
+                    </figure>
+                </section>
+
+                <section id="descargar">
+                    <h2>Descargar</h2>
+                    <dl class="ficha">
+                        <div>
+                            <dt>Archivo</dt>
+                            <dd>termita.exe</dd>
+                        </div>
+                        <div>
+                            <dt>Versión</dt>
+                            <dd>0.14.0</dd>
+                        </div>
+                        <div>
+                            <dt>Tamaño</dt>
+                            <dd>2,6 MB</dd>
+                        </div>
+                        <div>
+                            <dt>Precio</dt>
+                            <dd>Gratis</dd>
+                        </div>
+                        <div>
+                            <dt>Sistema</dt>
+                            <dd>Windows 11 de 64 bits. También funciona en Windows 10 desde la versión 1809.</dd>
+                        </div>
+                    </dl>
+                    <p class="fila">
+                        <a
+                            class="boton"
+                            href="https://github.com/Max-Power-7/termita-descargas/releases/download/v0.14.0/termita.exe"
+                            data-descarga
+                            >Descargar termita.exe</a
+                        >
+                    </p>
+                    <h3>Para abrirla</h3>
+                    <ol class="pasos">
+                        <li>Guarda <b>termita.exe</b> en la carpeta donde quieras tenerla y ábrela.</li>
+                        <li>
+                            Si Windows muestra «Windows protegió su PC», pulsa «Más información» y luego «Ejecutar de
+                            todas formas». Aparece porque el programa no está firmado.
+                        </li>
+                        <li>
+                            Para tenerla en el Escritorio, abre la paleta con <kbd>Ctrl</kbd> <kbd>Mayús</kbd>
+                            <kbd>P</kbd> y elige «Crear acceso directo en el Escritorio».
+                        </li>
+                    </ol>
+                    <h3>Para comprobar el archivo</h3>
+                    <p>Huella SHA-256:</p>
+                    <p class="huella"><code>f7fc447818c4fbd1ee1d8ea2845aca328cae0780f6ed26b6a84917d8da71d0e8</code></p>
+                    <p>
+                        <a
+                            href="https://github.com/Max-Power-7/termita-descargas/releases"
+                            target="_blank"
+                            rel="noopener"
+                            >Novedades y versiones anteriores</a
+                        >
+                    </p>
+                </section>
+
+                <section id="funciones">
+                    <h2>Funciones</h2>
+                    <dl class="lista">
+                        <dt>Gasta poco</dt>
+                        <dd>
+                            Unos 21 MB de memoria con tres consolas y los paneles abiertos. No usa la tarjeta gráfica ni
+                            lleva un navegador adentro.
+                        </dd>
+                        <dt>Pestañas y paneles que se arrastran</dt>
+                        <dd>
+                            Divide la ventana a la derecha o hacia abajo. Arrastra una pestaña para acoplarla a otro
+                            panel o sacarla a una ventana nueva, sin reiniciar lo que corre en ella.
+                        </dd>
+                        <dt>Tus agentes de IA a la vista</dt>
+                        <dd>
+                            Un panel dice qué agente corre en cada sesión y si trabaja o espera. La pestaña que está
+                            trabajando se mueve, así lo notas sin entrar.
+                        </dd>
+                        <dt>Vuelve como la dejaste</dt>
+                        <dd>
+                            Al abrirla recupera la ventana, las pestañas, cada consola en su carpeta y los agentes en su
+                            conversación.
+                        </dd>
+                        <dt>Busca en todo el historial</dt>
+                        <dd>
+                            <kbd>Ctrl</kbd> <kbd>F</kbd> encuentra texto en la pantalla y en lo que ya pasó, sin
+                            importar mayúsculas ni tildes.
+                        </dd>
+                        <dt>Cuida lo que escribes</dt>
+                        <dd>Pregunta antes de una tecla que borraría un texto largo sin enviar.</dd>
+                        <dt>Puertos y procesos</dt>
+                        <dd>
+                            Muestra tus servidores locales, para abrirlos o detenerlos, y los programas que más
+                            consumen.
+                        </dd>
+                        <dt>Se abre desde tu editor</dt>
+                        <dd>
+                            Con <code>termita --integrar-editores</code> queda como terminal externa de VS Code, Cursor
+                            y similares, y como tarea de Zed.
+                        </dd>
+                    </dl>
+                    <p>Funciona con PowerShell, cmd, Git Bash y cualquier programa de consola de Windows.</p>
+                </section>
+
+                <section id="atajos">
+                    <h2>Atajos</h2>
+                    <p>Los más útiles. Todos se cambian en Ajustes.</p>
+                    <h3>Pestañas</h3>
+                    <dl class="teclas">
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>T</kbd></dt>
+                            <dd>Pestaña nueva</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>1</kbd> a <kbd>9</kbd></dt>
+                            <dd>Ir a esa pestaña</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>T</kbd></dt>
+                            <dd>Reabrir la que cerraste</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>F2</kbd></dt>
+                            <dd>Ponerle nombre</dd>
+                        </div>
+                    </dl>
+                    <h3>Paneles</h3>
+                    <dl class="teclas">
+                        <div>
+                            <dt><kbd>Alt</kbd> <kbd>Mayús</kbd> <kbd>+</kbd></dt>
+                            <dd>Dividir a la derecha</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Alt</kbd> <kbd>Mayús</kbd> <kbd>-</kbd></dt>
+                            <dd>Dividir hacia abajo</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>Z</kbd></dt>
+                            <dd>Agrandar un panel y volver</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>W</kbd></dt>
+                            <dd>Cerrar el panel</dd>
+                        </div>
+                    </dl>
+                    <h3>Texto</h3>
+                    <dl class="teclas">
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>F</kbd></dt>
+                            <dd>Buscar</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>G</kbd></dt>
+                            <dd>Copiar la salida del último comando</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>K</kbd></dt>
+                            <dd>Limpiar la pantalla y el historial</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>H</kbd></dt>
+                            <dd>Abrir el historial como archivo</dd>
+                        </div>
+                    </dl>
+                    <h3>Todo lo demás</h3>
+                    <dl class="teclas">
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>P</kbd></dt>
+                            <dd>Paleta con todas las acciones</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>J</kbd></dt>
+                            <dd>Ir al agente que te necesita</dd>
+                        </div>
+                        <div>
+                            <dt><kbd>Ctrl</kbd> <kbd>,</kbd></dt>
+                            <dd>Ajustes</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section id="capturas">
+                    <h2>Capturas</h2>
+                    <figure>
+                        <img
+                            src="/termita-descargas/imagenes/paneles.webp"
+                            width="1280"
+                            height="800"
+                            loading="lazy"
+                            alt="Dos paneles de PowerShell: versiones de herramientas a la izquierda y carpetas de Windows a la derecha" />
+                        <figcaption>Dos consolas en la misma pestaña.</figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="/termita-descargas/imagenes/buscar.webp"
+                            width="1280"
+                            height="800"
+                            loading="lazy"
+                            alt="La barra de búsqueda encuentra 18 coincidencias de «win» y las resalta en amarillo" />
+                        <figcaption>La búsqueda resalta todo lo que encuentra.</figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="/termita-descargas/imagenes/paleta.webp"
+                            width="1280"
+                            height="800"
+                            loading="lazy"
+                            alt="La paleta de comandos muestra las acciones y sus atajos" />
+                        <figcaption>La paleta reúne todas las acciones con su atajo.</figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="/termita-descargas/imagenes/temas.webp"
+                            width="1280"
+                            height="800"
+                            loading="lazy"
+                            alt="Lista de temas con Nord elegido y la ventana pintada con sus colores" />
+                        <figcaption>Al elegir un tema, la ventana lo muestra antes de aceptarlo.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="temas">
+                    <h2>Temas</h2>
+                    <p>
+                        Termita trae 25 temas.
+                        <span class="con-js">Elige uno y esta pantalla usará sus colores.</span>
+                    </p>
+                    <ul class="muestras">
+                        <li>
+                            <button type="button" class="muestra" data-tema="termita-dark" aria-pressed="false">
+                                <span>Termita Dark</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="dark" aria-pressed="false">
+                                <span>Dark</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="light" aria-pressed="false">
+                                <span>Light</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="dracula" aria-pressed="false">
+                                <span>Dracula</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="nord" aria-pressed="false">
+                                <span>Nord</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="one-dark" aria-pressed="false">
+                                <span>One Dark</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="tokyo-night" aria-pressed="false">
+                                <span>Tokyo Night</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="catppuccin-mocha" aria-pressed="false">
+                                <span>Catppuccin Mocha</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="catppuccin-latte" aria-pressed="false">
+                                <span>Catppuccin Latte</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="gruvbox-dark" aria-pressed="false">
+                                <span>Gruvbox Dark</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="gruvbox-light" aria-pressed="false">
+                                <span>Gruvbox Light</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="spectrum-brasa" aria-pressed="false">
+                                <span>Spectrum Brasa</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="andromeda-nebula" aria-pressed="false">
+                                <span>Andromeda Nebula</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="ayu-monokai-fusion" aria-pressed="false">
+                                <span>Ayu Monokai Fusion</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="synthwave-neon" aria-pressed="false">
+                                <span>Synthwave Neon</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="dark-plus" aria-pressed="false">
+                                <span>Dark+</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="github-dark" aria-pressed="false">
+                                <span>GitHub Dark</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="github-light" aria-pressed="false">
+                                <span>GitHub Light</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="night-owl" aria-pressed="false">
+                                <span>Night Owl</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="monokai" aria-pressed="false">
+                                <span>Monokai</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="solarized-dark" aria-pressed="false">
+                                <span>Solarized Dark</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="material-palenight" aria-pressed="false">
+                                <span>Material Palenight</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="cobalt2" aria-pressed="false">
+                                <span>Cobalt2</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="shades-of-purple" aria-pressed="false">
+                                <span>Shades of Purple</span><i></i><i></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="muestra" data-tema="ayu-mirage" aria-pressed="false">
+                                <span>Ayu Mirage</span><i></i><i></i>
+                            </button>
+                        </li>
+                    </ul>
+                    <p class="con-js">
+                        <button type="button" class="enlace" data-tema-original>
+                            Volver a los colores de esta página
+                        </button>
+                    </p>
+                </section>
+
+                <section id="creditos">
+                    <h2>Créditos</h2>
+                    <dl class="lista">
+                        <dt>Idea y desarrollo</dt>
+                        <dd class="grande">
+                            <a href="https://portafolio-jean-paul.onrender.com/" target="_blank" rel="noopener"
+                                >Jean Paul Luna Flores</a
+                            >
+                        </dd>
+                        <dd>En su portafolio están Termita y sus otros proyectos.</dd>
+                        <dd class="con-boton">
+                            <a
+                                class="boton"
+                                href="https://portafolio-jean-paul.onrender.com/"
+                                target="_blank"
+                                rel="noopener"
+                                >Ver su portafolio</a
+                            >
+                        </dd>
+                        <dt>Desarrollo con IA</dt>
+                        <dd>
+                            Claude Code · Claude Opus 5.5 y 5.6, Claude Fable 5.2. La primera versión, con Mistral Vibe
+                            CLI.
+                        </dd>
+                        <dt>Inspiración</dt>
+                        <dd>MidTerm, la terminal de Midudev.</dd>
+                        <dt>Hecha con</dt>
+                        <dd>Rust, winit, alacritty_terminal y ConPTY.</dd>
+                        <dt>Letra de esta página</dt>
+                        <dd>
+                            Departure Mono, de Helena Zhang (<a href="/termita-descargas/fuentes/OFL-DepartureMono.txt">licencia OFL</a>).
+                        </dd>
+                    </dl>
+                </section>
+
+                <section id="ayuda" class="con-js">
+                    <h2>Ayuda</h2>
+                    <p>Escribe un comando y pulsa Enter, o elige en el menú.</p>
+                    <dl class="teclas">
+                        <div>
+                            <dt><code>descargar</code></dt>
+                            <dd>Descarga termita.exe</dd>
+                        </div>
+                        <div>
+                            <dt><code>funciones</code></dt>
+                            <dd>Qué hace Termita</dd>
+                        </div>
+                        <div>
+                            <dt><code>atajos</code></dt>
+                            <dd>Sus teclas más útiles</dd>
+                        </div>
+                        <div>
+                            <dt><code>capturas</code></dt>
+                            <dd>Cómo se ve</dd>
+                        </div>
+                        <div>
+                            <dt><code>tema nord</code></dt>
+                            <dd>Cambia los colores; <code>temas</code> muestra la lista</dd>
+                        </div>
+                        <div>
+                            <dt><code>creditos</code></dt>
+                            <dd>Quién la hizo</dd>
+                        </div>
+                        <div>
+                            <dt><code>portafolio</code></dt>
+                            <dd>Abre la web de Jean Paul Luna Flores</dd>
+                        </div>
+                        <div>
+                            <dt><code>sonido</code></dt>
+                            <dd>Activa o silencia los sonidos</dd>
+                        </div>
+                        <div>
+                            <dt><code>salir</code></dt>
+                            <dd>Te levantas de la silla</dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+
+            <form class="consola" id="consola">
+                <p class="respuesta" id="respuesta" role="status"></p>
+                <div class="linea">
+                    <label for="comando">C:\TERMITA&gt;</label>
+                    <input
+                        id="comando"
+                        type="text"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        enterkeyhint="go"
+                        placeholder="escribe ayuda"
+                        aria-label="Comando" />
+                    <p class="pistas"><kbd>↑</kbd> <kbd>↓</kbd> elegir <kbd>Enter</kbd> abrir</p>
+                </div>
+            </form>
+        </main>
+
+        <!-- 3. El arranque: decorativo, dura menos de dos segundos y se salta con cualquier tecla. -->
+        <div class="arranque" id="arranque" aria-hidden="true">
+            <p>TERMITA 0.14.0</p>
+            <p>Memoria ............. con 21 MB alcanza</p>
+            <p>Tarjeta gráfica ..... no hace falta</p>
+            <p>Instalador .......... no existe</p>
+            <p>Navegador adentro ... tampoco</p>
+            <p>Lista.</p>
+        </div>
+    </body>
+</html>

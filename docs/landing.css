@@ -1,0 +1,846 @@
+/**
+ * Página de Termita: una computadora de videojuego.
+ *
+ * Orden: 1) colores y letra; 2) la habitación; 3) la terminal; 4) contenido; 5) consola; 6) arranque;
+ * 7) pantallas chicas; 8) movimiento reducido.
+ *
+ * `html[data-vista]` dice dónde está la persona: sala → entrando → arranque → terminal → saliendo → sala.
+ * Sin JavaScript no hay `html.js`: se muestra solo la terminal, con todas las secciones seguidas.
+ */
+
+@font-face {
+    font-family: "Departure Mono";
+    src: url("fuentes/departure-mono.woff2") format("woff2");
+    font-display: swap;
+}
+
+/* 1. Colores y letra ---------------------------------------------------------------------------------------- */
+
+:root {
+    --fondo: #08121a;
+    --texto: #c9e6f5;
+    --acento: #74cdf8;
+    --calido: #ffb84d;
+    --seleccion: #12384e;
+}
+
+/* Los tonos intermedios salen del fondo y el texto, así cada tema trae los suyos. */
+:root,
+[data-tema] {
+    --tenue: color-mix(in srgb, var(--texto) 74%, var(--fondo));
+    --linea: color-mix(in srgb, var(--texto) 24%, var(--fondo));
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* La letra está dibujada sobre una cuadrícula de 11 píxeles: 22 px se ve exacta. */
+html {
+    background: #08121a;
+    font-size: 16.5px;
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 1240px) and (min-height: 700px) {
+    html {
+        font-size: 22px;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font:
+        1rem/1.45 "Departure Mono",
+        "Cascadia Mono",
+        Consolas,
+        monospace;
+}
+
+::selection {
+    background: var(--acento);
+    color: var(--fondo);
+}
+
+button,
+input,
+kbd,
+code {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+a {
+    color: var(--acento);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--texto);
+}
+
+:focus-visible {
+    outline: 2px solid var(--calido);
+    outline-offset: 3px;
+}
+
+kbd {
+    display: inline-block;
+    padding: 0 0.35em;
+    border: 1px solid var(--linea);
+    border-bottom-width: 3px;
+    line-height: 1.3;
+}
+
+.bloque {
+    display: inline-block;
+    width: 0.62em;
+    height: 1em;
+    background: var(--calido);
+    vertical-align: -0.12em;
+    animation: parpadeo 1.1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* 2. La habitación ------------------------------------------------------------------------------------------ */
+
+.sala {
+    display: none;
+}
+
+.js .sala {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #0a1822;
+}
+
+/* Mide lo que entra a lo alto; en un celular, lo necesario para que el monitor llene el ancho. */
+.escena {
+    position: relative;
+    flex: none;
+    width: min(222vw, (100svh - 8.5rem) * 1.7778);
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    transform-origin: 50% 40.56%;
+    translate: var(--mira-x, 0) var(--mira-y, 0);
+}
+
+.habitacion {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* La pantalla del monitor: mismas medidas que en `scripts/escena.mjs`. */
+.monitor {
+    position: absolute;
+    left: 33.4375%;
+    top: 20.5556%;
+    width: 33.125%;
+    height: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 2.4cqw;
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 1.75cqw;
+    line-height: 1.5;
+    box-shadow: 0 0 9cqw color-mix(in srgb, var(--acento) 26%, transparent);
+}
+
+.monitor::after,
+.terminal::after,
+.arranque::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.13) 2px 4px);
+}
+
+.monitor p {
+    margin: 0;
+}
+
+.monitor .monitor-nombre {
+    margin-left: -0.05em;
+    color: var(--acento);
+    font-size: 6.1cqw;
+    line-height: 1.1;
+    text-shadow: 0 0 1.6cqw color-mix(in srgb, var(--acento) 45%, transparent);
+}
+
+.led,
+.tecla-e {
+    animation: parpadeo 1.6s steps(1) infinite;
+}
+
+.vapor {
+    animation: vapor 2.4s steps(4) infinite;
+}
+
+.vapor-2 {
+    animation-delay: -1.2s;
+}
+
+@keyframes vapor {
+    from {
+        transform: translateY(2px);
+        opacity: 0.7;
+    }
+    to {
+        transform: translateY(-5px);
+        opacity: 0;
+    }
+}
+
+.acciones {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    padding-top: 0.4rem;
+    transition: opacity 0.2s;
+}
+
+/* El aviso de «interactuar» de los videojuegos: esquinas que enmarcan la acción. */
+.usar {
+    --esquina: linear-gradient(#ffb84d 0 0);
+    padding: 0.55rem 1.1rem;
+    color: #fff;
+    background:
+        var(--esquina) 0 0 / 0.8rem 2px,
+        var(--esquina) 0 0 / 2px 0.8rem,
+        var(--esquina) 100% 0 / 0.8rem 2px,
+        var(--esquina) 100% 0 / 2px 0.8rem,
+        var(--esquina) 0 100% / 0.8rem 2px,
+        var(--esquina) 0 100% / 2px 0.8rem,
+        var(--esquina) 100% 100% / 0.8rem 2px,
+        var(--esquina) 100% 100% / 2px 0.8rem,
+        #08121ae6;
+    background-repeat: no-repeat;
+}
+
+.usar kbd {
+    margin-right: 0.35em;
+    border-color: #ffb84d;
+    color: #ffb84d;
+}
+
+.usar:hover {
+    background-color: #17303f;
+}
+
+.directa {
+    padding: 0.3rem;
+    color: #a9cfe2;
+    font-size: 16.5px;
+    white-space: nowrap;
+}
+
+[data-vista="entrando"] .escena,
+[data-vista="saliendo"] .escena {
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.25, 1);
+    will-change: transform;
+}
+
+[data-vista="entrando"] .acciones,
+[data-vista="saliendo"] .acciones {
+    opacity: 0;
+}
+
+[data-vista="entrando"] .monitor p {
+    opacity: 0;
+    transition: opacity 0.35s 0.3s;
+}
+
+[data-vista="arranque"] .sala,
+[data-vista="terminal"] .sala {
+    display: none;
+}
+
+/* 3. La terminal -------------------------------------------------------------------------------------------- */
+
+/* `isolation` deja la luz del fondo dentro de la terminal, delante del color de la página. */
+.terminal {
+    position: relative;
+    isolation: isolate;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.2rem 1.5rem;
+}
+
+.js .terminal {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / 13rem minmax(0, 1fr);
+    gap: 1.2rem 2.4rem;
+    height: 100svh;
+    max-width: none;
+    padding: 1.4rem 2.4rem;
+}
+
+.js:not([data-vista="terminal"]) .terminal {
+    visibility: hidden;
+}
+
+/* La luz del tubo: más clara al centro y apagada en las esquinas. */
+.js .terminal::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+        120% 100% at 50% 45%,
+        color-mix(in srgb, var(--acento) 9%, var(--fondo)),
+        var(--fondo) 75%
+    );
+}
+
+.terminal::after {
+    position: fixed;
+    z-index: 1;
+}
+
+.barra {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px solid var(--linea);
+}
+
+.barra p {
+    margin: 0;
+    color: var(--tenue);
+}
+
+.barra b {
+    color: var(--acento);
+    font-weight: 400;
+}
+
+.controles {
+    display: flex;
+    gap: 1.6rem;
+}
+
+.controles button {
+    color: var(--tenue);
+    white-space: nowrap;
+}
+
+.controles button:hover {
+    color: var(--texto);
+}
+
+html:not(.js) :is(.controles, .consola, .con-js, .arranque) {
+    display: none;
+}
+
+.menu ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 0.3rem 0.7rem;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.menu a::before {
+    content: "  ";
+    white-space: pre;
+}
+
+/* Elegida con las flechas o el mouse. */
+.menu a:hover,
+.menu a.elegida {
+    background: var(--seleccion);
+}
+
+.menu a.elegida::before {
+    content: "> ";
+    color: var(--calido);
+}
+
+/* La que se está leyendo. */
+.menu a[aria-current] {
+    background: var(--acento);
+    color: var(--fondo);
+}
+
+.menu a.elegida[aria-current]::before {
+    color: inherit;
+}
+
+.lectura {
+    min-width: 0;
+}
+
+.js .lectura {
+    overflow-y: auto;
+    padding-right: 1rem;
+    scrollbar-color: var(--linea) transparent;
+}
+
+.lectura:focus-visible {
+    outline-offset: 0.4rem;
+}
+
+.lectura section {
+    max-width: 58ch;
+}
+
+.js .lectura section:not(.actual) {
+    display: none;
+}
+
+/* El texto aparece por bloques, como lo escribiría una terminal lenta. `--i` lo pone landing.js. */
+.js .actual.escribiendo > * {
+    animation: aparecer 1ms steps(1) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes aparecer {
+    from {
+        visibility: hidden;
+    }
+}
+
+/* 4. Contenido ---------------------------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: var(--acento);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+h1 {
+    margin-left: -0.04em;
+    font-size: 4rem;
+    text-shadow: 0 0 0.35em color-mix(in srgb, var(--acento) 40%, transparent);
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    margin-top: 1.8rem;
+}
+
+.lectura p,
+.lectura dl,
+.lectura ol,
+.lectura ul,
+.lectura figure {
+    margin: 0.9rem 0 0;
+}
+
+.grande {
+    color: var(--texto);
+}
+
+#inicio .grande {
+    color: var(--calido);
+}
+
+.tenue,
+figcaption {
+    color: var(--tenue);
+}
+
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1.4rem;
+}
+
+.boton {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    background: var(--calido);
+    color: var(--fondo);
+    text-decoration: none;
+}
+
+.boton:hover {
+    background: var(--texto);
+    color: var(--fondo);
+}
+
+.enlace {
+    color: var(--acento);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+dt {
+    color: var(--acento);
+}
+
+dd {
+    margin: 0;
+}
+
+.ficha div {
+    display: grid;
+    grid-template-columns: 10ch 1fr;
+    gap: 1rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--linea);
+}
+
+.pasos {
+    padding-left: 3ch;
+}
+
+.pasos li + li {
+    margin-top: 0.6rem;
+}
+
+.pasos ::marker {
+    color: var(--calido);
+}
+
+.pasos b {
+    font-weight: 400;
+    color: var(--calido);
+}
+
+.lectura .huella {
+    margin-top: 0.2rem;
+    overflow-wrap: anywhere;
+}
+
+code {
+    color: var(--calido);
+}
+
+.huella code {
+    color: var(--tenue);
+}
+
+.con-boton {
+    margin-top: 0.7rem;
+}
+
+.lista dt:not(:first-child) {
+    margin-top: 1.2rem;
+}
+
+.teclas div {
+    display: grid;
+    grid-template-columns: 17ch 1fr;
+    gap: 1rem;
+    padding: 0.3rem 0;
+}
+
+.teclas dt {
+    color: var(--texto);
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--linea);
+}
+
+figcaption {
+    margin-top: 0.4rem;
+}
+
+#capturas figure + figure {
+    margin-top: 2rem;
+}
+
+.muestras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.muestra {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0.45rem 0.7rem;
+    border: 2px solid var(--linea);
+    background: var(--fondo);
+    color: var(--texto);
+    text-align: left;
+}
+
+.muestra span {
+    flex: 1;
+}
+
+.muestra i {
+    width: 0.6em;
+    height: 0.6em;
+    background: var(--acento);
+}
+
+.muestra i + i {
+    background: var(--calido);
+}
+
+.muestra:hover,
+.muestra[aria-pressed="true"] {
+    border-color: var(--calido);
+}
+
+/* Pantallas anchas: la captura pasa al lado del texto. */
+@media (min-width: 1700px) {
+    .js #inicio {
+        max-width: none;
+    }
+
+    .js #inicio.actual {
+        display: grid;
+        grid-template: repeat(5, auto) 1fr / 44ch minmax(0, 1fr);
+        column-gap: 2.4rem;
+    }
+
+    #inicio figure {
+        grid-area: 1 / 2 / -1;
+    }
+
+    #capturas {
+        max-width: 76ch;
+    }
+}
+
+/* 5. Consola ------------------------------------------------------------------------------------------------ */
+
+.consola {
+    grid-column: 1 / -1;
+    padding-top: 0.7rem;
+    border-top: 2px solid var(--linea);
+}
+
+.respuesta {
+    min-height: 1.45em;
+    margin: 0;
+    color: var(--tenue);
+}
+
+.linea {
+    display: flex;
+    align-items: baseline;
+    gap: 1ch;
+}
+
+.linea label {
+    color: var(--acento);
+}
+
+.linea input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.2rem 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: none;
+    caret-color: var(--calido);
+    caret-shape: block;
+}
+
+.linea input::placeholder {
+    color: var(--tenue);
+    opacity: 1;
+}
+
+.pistas {
+    margin: 0;
+    color: var(--tenue);
+}
+
+/* 6. Arranque ----------------------------------------------------------------------------------------------- */
+
+.arranque {
+    display: none;
+}
+
+[data-vista="arranque"] .arranque {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    padding: 1.4rem 2.4rem;
+    background: var(--fondo);
+}
+
+.arranque p {
+    white-space: pre-wrap;
+    margin: 0 0 0.5rem;
+    animation: aparecer 1ms steps(1) both;
+}
+
+.arranque p:first-child {
+    margin-bottom: 1.2rem;
+    color: var(--acento);
+}
+
+.arranque p:last-of-type {
+    color: var(--calido);
+}
+
+.arranque p:nth-child(2) {
+    animation-delay: 0.3s;
+}
+.arranque p:nth-child(3) {
+    animation-delay: 0.6s;
+}
+.arranque p:nth-child(4) {
+    animation-delay: 0.9s;
+}
+.arranque p:nth-child(5) {
+    animation-delay: 1.15s;
+}
+.arranque p:nth-child(6) {
+    animation-delay: 1.45s;
+}
+
+/* Página 404. */
+.perdida {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 1.5rem;
+}
+
+.perdida h1 {
+    font-size: 2rem;
+}
+
+/* 7. Pantallas chicas: el menú pasa arriba, la página se desplaza entera y la consola queda abajo. ---------- */
+
+@media (max-width: 860px) {
+    .js .terminal {
+        display: block;
+        height: auto;
+        min-height: 100svh;
+        padding: 1rem 1rem 0;
+    }
+
+    .barra {
+        margin-bottom: 0.9rem;
+    }
+
+    .controles {
+        gap: 1rem;
+    }
+
+    .controles kbd,
+    .version,
+    .pistas {
+        display: none;
+    }
+
+    .menu {
+        margin-bottom: 1.6rem;
+    }
+
+    .menu ol {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    }
+
+    .menu a {
+        padding: 0.6rem 0.4rem;
+    }
+
+    .js .lectura {
+        overflow: visible;
+        padding: 0 0 2rem;
+    }
+
+    .consola {
+        position: sticky;
+        bottom: 0;
+        margin: 0 -1rem;
+        padding: 0.6rem 1rem;
+        background: var(--fondo);
+    }
+
+    .respuesta:empty {
+        display: none;
+    }
+
+    .teclas div {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+        padding: 0.5rem 0;
+    }
+
+    [data-vista="arranque"] .arranque {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    html {
+        font-size: 15px;
+    }
+
+    .barra,
+    .controles {
+        gap: 0.6rem;
+    }
+}
+
+@media (hover: none) {
+    .usar kbd {
+        display: none;
+    }
+}
+
+/* 8. Movimiento reducido: sin acercamiento, parpadeos ni aparición por bloques. ----------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
