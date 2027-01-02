@@ -1,6 +1,6 @@
 # Termita · Descargas
 
-Terminal para Windows 11, liviana y portátil: pestañas, vista partida, paneles que se arrastran y acoplan como en VS Code, y un panel lateral con los agentes de IA, los puertos y los procesos de la PC. Un solo `termita.exe` de unos 2 MB, sin instalador ni dependencias.
+Terminal para Windows 11, liviana y portátil: pestañas, vista partida, paneles que se arrastran y acoplan como en VS Code, y un panel lateral con los agentes de IA, los puertos y los procesos de la PC. Un solo `termita.exe` de unos 4 MB, sin instalador ni dependencias.
 
 **Página de Termita:** https://max-power-7.github.io/termita-descargas/
 
@@ -21,6 +21,7 @@ Este repositorio solo contiene las descargas (en [Releases](https://github.com/M
 - **Panel lateral:** qué agente de IA corre en cada sesión y si trabaja o espera; los servidores locales con su puerto (abrir, copiar o detener), y los procesos que más consumen.
 - **Se abre desde el editor:** `termita --integrar-editores` la deja como terminal externa de VS Code, Cursor y afines, y como tarea de Zed.
 - **A tu gusto:** 25 temas, fondo translúcido, fuentes, cursor y atajos configurables desde Ajustes, y paleta de comandos (`Ctrl+Mayús+P`).
+- **Se actualiza desde la ventana:** avisa cuando hay una versión nueva, la baja, comprueba su huella y la usa al reiniciar. Se puede apagar en Ajustes.
 - **Terminal completa sobre ConPTY:** PowerShell, cmd, Git Bash y cualquier programa de consola de Windows, con color de 24 bits y mouse en las TUI.
 
 ![La paleta de comandos de Termita](capturas/termita-3.webp)
